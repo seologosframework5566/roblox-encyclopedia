@@ -1,0 +1,126 @@
+---
+layout: default
+---
+{% assign game = site.data.games | where: "slug", page.game_slug | first %}
+
+<article class="container game-detail">
+  <div class="breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a> /
+    <a href="{{ '/games.html' | relative_url }}">All Games</a> /
+    <span>{{ game.title }}</span>
+  </div>
+
+  <section class="game-hero">
+    <div class="game-hero-media">
+      <img
+        src="{{ '/assets/images/' | append: game.slug | append: '.svg' | relative_url }}"
+        alt="{{ game.title }} cover art"
+        onerror="this.onerror=null;this.src='{{ '/assets/images/placeholder-game.svg' | relative_url }}';"
+      >
+    </div>
+    <div class="game-hero-info">
+      <div class="game-tags">
+        <span class="genre-tag">{{ game.genre }}</span>
+        {% if game.subgenre %}<span class="subgenre-tag">{{ game.subgenre }}</span>{% endif %}
+        <span class="badge difficulty-{{ game.difficulty | slugify }}">{{ game.difficulty }}</span>
+      </div>
+      <h1>{{ game.title }}</h1>
+      <p class="game-lead">{{ game.short_description }}</p>
+
+      <dl class="meta-grid">
+        <div>
+          <dt>Player Type</dt>
+          <dd>{{ game.recommended_player_type | join: ", " }}</dd>
+        </div>
+        <div>
+          <dt>Mode</dt>
+          <dd>{{ game.multiplayer_mode }}</dd>
+        </div>
+        <div>
+          <dt>Players Supported</dt>
+          <dd>{{ game.players_supported | default: "Not Verified" }}</dd>
+        </div>
+        <div>
+          <dt>Requirements</dt>
+          <dd>{{ game.requirements | join: "; " }}</dd>
+        </div>
+      </dl>
+
+      <div class="game-actions">
+        <a class="btn btn-primary" href="{{ game.roblox_url }}" target="_blank" rel="noopener noreferrer">
+          Open on Roblox
+        </a>
+        <a class="btn btn-secondary" href="{{ '/games.html' | relative_url }}">Back to All Games</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2>Purpose &amp; Objectives</h2>
+    <p><strong>Main Purpose:</strong> {{ game.purpose }}</p>
+    <h3>Main Objectives &amp; Goals</h3>
+    <ul>
+      {% for goal in game.objectives %}
+      <li>{{ goal }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="info-section">
+    <h2>Gameplay Mechanics &amp; How to Play</h2>
+    <h3>Gameplay Mechanics</h3>
+    <ul>
+      {% for mechanic in game.gameplay_mechanics %}
+      <li>{{ mechanic }}</li>
+      {% endfor %}
+    </ul>
+    <h3>How to Play</h3>
+    <ol>
+      {% for step in game.how_to_play %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+    <h3>Rules &amp; Conditions</h3>
+    <ul>
+      {% for rule in game.rules_and_conditions %}
+      <li>{{ rule }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="info-section">
+    <h2>Progression &amp; Key Features</h2>
+    <p><strong>Progression System:</strong> {{ game.progression_system }}</p>
+    <h3>Main Features &amp; Unique Mechanics</h3>
+    <ul>
+      {% for feature in game.main_features %}
+      <li>{{ feature }}</li>
+      {% endfor %}
+    </ul>
+    <h3>Beginner Tips</h3>
+    <ul>
+      {% for tip in game.beginner_tips %}
+      <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="info-section pros-cons">
+    <div>
+      <h2>Advantages</h2>
+      <ul>
+        {% for pro in game.advantages %}
+        <li>{{ pro }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>Disadvantages</h2>
+      <ul>
+        {% for con in game.disadvantages %}
+        <li>{{ con }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</article>
