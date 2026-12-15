@@ -1,0 +1,38 @@
+---
+layout: default
+title: "Game Categories — BloxPedia"
+description: "Browse Roblox games grouped by genre and category."
+---
+
+<section class="container page-section">
+  <div class="section-header">
+    <h1>Game Categories</h1>
+    <p class="muted">Select a category to view matching games in the database.</p>
+  </div>
+
+  <div class="category-pills">
+    {% for cat in site.data.categories %}
+      <a class="pill" href="#{{ cat.slug }}">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+
+  {% for cat in site.data.categories %}
+    {% assign matching_games = site.data.games | where_exp: "item", "item.category_slugs contains cat.slug" %}
+    <section class="category-block" id="{{ cat.slug }}">
+      <div class="section-header">
+        <h2>{{ cat.name }}</h2>
+        <span class="muted">{{ matching_games.size }} listed</span>
+      </div>
+      <p class="muted">{{ cat.description }}</p>
+      {% if matching_games.size > 0 %}
+        <div class="card-grid">
+          {% for game in matching_games %}
+            {% include game-card.html game=game %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-state">No games listed under this category yet. Add entries to <code>_data/games.yml</code> with <code>{{ cat.slug }}</code> in <code>category_slugs</code>.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+</section>
