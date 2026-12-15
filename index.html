@@ -1,0 +1,62 @@
+---
+layout: default
+title: "BloxPedia — Roblox Game Encyclopedia"
+description: "Discover Roblox games, compare difficulty and genres, and explore gameplay mechanics."
+---
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Interactive Roblox Game Library</p>
+    <h1>Explore Roblox Games Before You Jump In</h1>
+    <p class="hero-subtitle">
+      Browse structured guides covering gameplay mechanics, difficulty ratings, objectives, and beginner tips across genres.
+    </p>
+    <form class="search-bar" id="homeSearchForm" action="{{ '/games.html' | relative_url }}" method="get">
+      <label class="sr-only" for="homeSearchInput">Search Roblox games</label>
+      <input id="homeSearchInput" name="q" type="search" placeholder="Search games by title, genre, or mechanic...">
+      <button type="submit" class="btn btn-primary">Search</button>
+      <a href="{{ '/games.html' | relative_url }}" class="btn btn-secondary">Browse All Games</a>
+    </form>
+  </div>
+</section>
+
+<section class="container page-section">
+  <div class="section-header">
+    <h2>Featured &amp; Trending Games</h2>
+    <a href="{{ '/games.html' | relative_url }}">View all</a>
+  </div>
+  <div class="card-grid">
+    {% assign featured_games = site.data.games | where: "featured", true %}
+    {% for game in featured_games %}
+      {% include game-card.html game=game %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container page-section">
+  <div class="section-header">
+    <h2>Recently Added</h2>
+    <a href="{{ '/games.html' | relative_url }}">See full catalog</a>
+  </div>
+  <div class="card-grid">
+    {% assign recent_games = site.data.games | where: "recently_added", true %}
+    {% for game in recent_games %}
+      {% include game-card.html game=game %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container page-section">
+  <div class="section-header">
+    <h2>Popular Categories</h2>
+    <a href="{{ '/categories.html' | relative_url }}">All categories</a>
+  </div>
+  <div class="category-grid">
+    {% for cat in site.data.categories limit: 8 %}
+      <a class="category-chip" href="{{ '/categories.html' | relative_url }}#{{ cat.slug }}">
+        <strong>{{ cat.name }}</strong>
+        <span>{{ cat.description }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
