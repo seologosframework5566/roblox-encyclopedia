@@ -1,0 +1,20 @@
+<article class="game-card" data-genre="{{ game.genre | downcase }}" data-difficulty="{{ game.difficulty | downcase }}" data-title="{{ game.title | downcase }}">
+  <a class="game-card-link" href="{{ '/games/' | append: game.slug | append: '/' | relative_url }}">
+    <div class="game-card-media">
+      <img
+        src="{{ '/assets/images/' | append: game.slug | append: '.svg' | relative_url }}"
+        alt="{{ game.title }} cover illustration"
+        onerror="this.onerror=null;this.src='{{ '/assets/images/placeholder-game.svg' | relative_url }}';"
+      >
+      <span class="badge difficulty-{{ game.difficulty | slugify }}">{{ game.difficulty }}</span>
+    </div>
+    <div class="game-card-body">
+      <div class="game-card-meta">
+        <span class="genre-tag">{{ game.genre }}</span>
+        <span class="mode-tag">{{ game.multiplayer_mode }}</span>
+      </div>
+      <h3 class="game-card-title">{{ game.title }}</h3>
+      <p class="game-card-desc">{{ game.short_description }}</p>
+    </div>
+  </a>
+</article>
