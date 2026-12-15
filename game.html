@@ -1,0 +1,157 @@
+---
+layout: default
+title: "Game Guide — BloxPedia"
+description: "Detailed Roblox game guide, mechanics, objectives, and tips."
+---
+
+<article class="container game-detail" id="dynamicGameDetail">
+  <div class="breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a> /
+    <a href="{{ '/games.html' | relative_url }}">All Games</a> /
+    <span id="crumbTitle">Loading...</span>
+  </div>
+
+  <section class="game-hero">
+    <div class="game-hero-media">
+      <img id="gameCoverImg" src="{{ '/assets/images/placeholder-game.svg' | relative_url }}" alt="Game cover art">
+    </div>
+    <div class="game-hero-info">
+      <div class="game-tags">
+        <span class="genre-tag" id="gameGenre">Genre</span>
+        <span class="subgenre-tag" id="gameSubgenre"></span>
+        <span class="badge" id="gameDifficulty">Difficulty</span>
+      </div>
+      <h1 id="gameTitle">Loading Game...</h1>
+      <p class="game-lead" id="gameShortDesc"></p>
+
+      <dl class="meta-grid">
+        <div>
+          <dt>Player Type</dt>
+          <dd id="gamePlayerType">Not Verified</dd>
+        </div>
+        <div>
+          <dt>Mode</dt>
+          <dd id="gameMode">Not Verified</dd>
+        </div>
+        <div>
+          <dt>Players Supported</dt>
+          <dd id="gamePlayersCount">Not Verified</dd>
+        </div>
+        <div>
+          <dt>Requirements</dt>
+          <dd id="gameRequirements">Not Verified</dd>
+        </div>
+      </dl>
+
+      <div class="game-actions">
+        <a class="btn btn-primary" id="gameRobloxLink" href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer">
+          Open on Roblox
+        </a>
+        <a class="btn btn-secondary" href="{{ '/games.html' | relative_url }}">Back to All Games</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2>Purpose &amp; Objectives</h2>
+    <p><strong>Main Purpose:</strong> <span id="gamePurpose"></span></p>
+    <h3>Main Objectives &amp; Goals</h3>
+    <ul id="gameObjectives"></ul>
+  </section>
+
+  <section class="info-section">
+    <h2>Gameplay Mechanics &amp; How to Play</h2>
+    <h3>Gameplay Mechanics</h3>
+    <ul id="gameMechanics"></ul>
+    <h3>How to Play</h3>
+    <ol id="gameHowToPlay"></ol>
+    <h3>Rules &amp; Conditions</h3>
+    <ul id="gameRules"></ul>
+  </section>
+
+  <section class="info-section">
+    <h2>Progression &amp; Key Features</h2>
+    <p><strong>Progression System:</strong> <span id="gameProgression"></span></p>
+    <h3>Main Features &amp; Unique Mechanics</h3>
+    <ul id="gameFeatures"></ul>
+    <h3>Beginner Tips</h3>
+    <ul id="gameTips"></ul>
+  </section>
+
+  <section class="info-section pros-cons">
+    <div>
+      <h2>Advantages</h2>
+      <ul id="gamePros"></ul>
+    </div>
+    <div>
+      <h2>Disadvantages</h2>
+      <ul id="gameCons"></ul>
+    </div>
+  </section>
+</article>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get("slug");
+  const dataUrl = "{{ '/assets/data/games.json' | relative_url }}";
+  const fallbackImg = "{{ '/assets/images/placeholder-game.svg' | relative_url }}";
+
+  function renderList(elId, items) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = "";
+    (items || []).forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      el.appendChild(li);
+    });
+  }
+
+  fetch(dataUrl)
+    .then((res) => res.json())
+    .then((games) => {
+      const game = games.find((g) => g.slug === slug) || games[0];
+      if (!game) return;
+
+      document.title = game.title + " — BloxPedia";
+      document.getElementById("crumbTitle").textContent = game.title;
+      document.getElementById("gameTitle").textContent = game.title;
+      document.getElementById("gameShortDesc").textContent = game.short_description;
+      document.getElementById("gameGenre").textContent = game.genre || "Unknown";
+      document.getElementById("gameSubgenre").textContent = game.subgenre || "";
+      document.getElementById("gameDifficulty").textContent = game.difficulty || "Unknown";
+      document.getElementById("gamePlayerType").textContent = (game.recommended_player_type || []).join(", ") || "Not Verified";
+      document.getElementById("gameMode").textContent = game.multiplayer_mode || "Not Verified";
+      document.getElementById("gamePlayersCount").textContent = game.players_supported || "Not Verified";
+      document.getElementById("gameRequirements").textContent = (game.requirements || []).join("; ") || "Not Verified";
+      document.getElementById("gamePurpose").textContent = game.purpose || "";
+      document.getElementById("gameProgression").textContent = game.progression_system || "";
+
+      const link = document.getElementById("gameRobloxLink");
+      if (link && game.roblox_url) link.href = game.roblox_url;
+
+      const img = document.getElementById("gameCoverImg");
+      if (img) {
+        img.src = "{{ '/assets/images/' | relative_url }}" + game.slug + ".svg";
+        img.alt = game.title + " cover art";
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = fallbackImg;
+        };
+      }
+
+      renderList("gameObjectives", game.objectives);
+      renderList("gameMechanics", game.gameplay_mechanics);
+      renderList("gameHowToPlay", game.how_to_play);
+      renderList("gameRules", game.rules_and_conditions);
+      renderList("gameFeatures", game.main_features);
+      renderList("gameTips", game.beginner_tips);
+      renderList("gamePros", game.advantages);
+      renderList("gameCons", game.disadvantages);
+    })
+    .catch(() => {
+      document.getElementById("gameTitle").textContent = "Unable to load game data";
+    });
+})();
+</script>
