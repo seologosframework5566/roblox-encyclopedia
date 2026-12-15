@@ -1,0 +1,61 @@
+---
+layout: default
+title: "All Roblox Games — BloxPedia"
+description: "Search, filter by genre or difficulty, and sort Roblox games in the BloxPedia catalog."
+---
+
+<section class="container page-section">
+  <div class="section-header">
+    <h1>All Roblox Games</h1>
+    <p id="resultsCount" class="muted"></p>
+  </div>
+
+  <div class="controls-panel">
+    <div class="control-group">
+      <label for="catalogSearch">Search</label>
+      <input id="catalogSearch" type="search" placeholder="Filter by title or description...">
+    </div>
+
+    <div class="control-group">
+      <label for="genreFilter">Genre</label>
+      <select id="genreFilter">
+        <option value="">All Genres</option>
+        {% for cat in site.data.categories %}
+          <option value="{{ cat.name | downcase }}">{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="difficultyFilter">Difficulty</label>
+      <select id="difficultyFilter">
+        <option value="">All Difficulties</option>
+        <option value="very easy">Very Easy</option>
+        <option value="easy">Easy</option>
+        <option value="moderate">Moderate</option>
+        <option value="hard">Hard</option>
+        <option value="very hard">Very Hard</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="sortSelect">Sort By</label>
+      <select id="sortSelect">
+        <option value="popularity">Popularity</option>
+        <option value="title-asc">Title (A–Z)</option>
+        <option value="title-desc">Title (Z–A)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card-grid" id="gamesCatalogGrid">
+    {% assign sorted_games = site.data.games | sort: "popularity_rank" %}
+    {% for game in sorted_games %}
+      {% include game-card.html game=game %}
+    {% endfor %}
+  </div>
+
+  <div class="load-more-wrap">
+    <button type="button" class="btn btn-secondary" id="loadMoreBtn">Load More Games</button>
+  </div>
+</section>
