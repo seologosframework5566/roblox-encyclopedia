@@ -1,0 +1,18 @@
+title: "BloxPedia — Roblox Game Encyclopedia"
+description: "Independent encyclopedia and discovery platform for Roblox games: gameplay, objectives, difficulty, requirements, and unique features."
+baseurl: ""
+url: ""
+
+permalink: pretty
+
+defaults:
+  - scope:
+      path: "games"
+    values:
+      layout: "game"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
