@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Game cover placeholder">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131a26" />
+      <stop offset="55%" stop-color="#1d2b45" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgGrad)" />
+  <circle cx="650" cy="110" r="130" fill="#38bdf8" opacity="0.08" />
+  <circle cx="150" cy="360" r="160" fill="#818cf8" opacity="0.08" />
+  <rect x="60" y="60" width="680" height="330" rx="18" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="2" />
+  <rect x="60" y="60" width="680" height="6" rx="3" fill="url(#accentLine)" />
+  <text x="400" y="210" text-anchor="middle" fill="#eef2ff" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">BLOXOPEDIA GAME ARCHIVE</text>
+  <text x="400" y="255" text-anchor="middle" fill="#9aa7c2" font-family="system-ui, -apple-system, sans-serif" font-size="20">Encyclopedia Cover &amp; Gameplay Guide</text>
+</svg>
