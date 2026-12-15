@@ -1,0 +1,54 @@
+- slug: adventure
+  name: Adventure
+  description: Exploration-driven worlds, quests, dungeons, and discovery.
+- slug: roleplay
+  name: Roleplay
+  description: Character life, jobs, social stories, and interactive towns.
+- slug: simulator
+  name: Simulator
+  description: Upgrade loops, resource gathering, training, and stat progression.
+- slug: horror
+  name: Horror
+  description: Tense atmospheres, stealth, jumpscares, and survival mysteries.
+- slug: survival
+  name: Survival
+  description: Scavenging, crafting, base defense, and harsh environments.
+- slug: fighting
+  name: Fighting
+  description: Melee combat, martial arts, combos, and arena duels.
+- slug: fps-and-shooting
+  name: FPS and Shooting
+  description: First-person or tactical shooters, aim-based modes, and gunplay.
+- slug: tycoon
+  name: Tycoon
+  description: Building bases, automated droppers, income loops, and expansion.
+- slug: obby-and-parkour
+  name: Obby and Parkour
+  description: Obstacle courses, precision jumps, timing, and checkpoints.
+- slug: racing
+  name: Racing
+  description: Speed tracks, drifting, vehicle tuning, and time trials.
+- slug: sports
+  name: Sports
+  description: Team matches, court/field mechanics, and competitive scoring.
+- slug: strategy
+  name: Strategy
+  description: Tower defense, unit placement, resource planning, and tactics.
+- slug: building
+  name: Building
+  description: Creative construction, sandbox tools, and architectural design.
+- slug: rpg
+  name: RPG
+  description: Classes, leveling, gear builds, boss raids, and skill trees.
+- slug: anime
+  name: Anime
+  description: Anime-inspired powers, quests, bosses, and stylized action.
+- slug: social-and-hangout
+  name: Social and Hangout
+  description: Casual spaces, chat, mini-activities, and community hangouts.
+- slug: mystery
+  name: Mystery
+  description: Deduction, clues, hidden roles, and puzzle solving.
+- slug: casual
+  name: Casual
+  description: Quick pick-up-and-play games, party modes, and low-pressure fun.
