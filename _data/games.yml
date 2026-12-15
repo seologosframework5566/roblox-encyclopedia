@@ -1,0 +1,153 @@
+- slug: brookhaven-rp
+  title: Brookhaven RP
+  short_description: Open-ended town roleplay with customizable houses, vehicles, and everyday jobs.
+  purpose: Let players create everyday stories, roleplay scenarios, and social hangouts in a town setting.
+  objectives:
+    - Pick a home, vehicle, or role and explore the town.
+    - Roleplay solo or with friends across neighborhoods and public spots.
+  genre: Roleplay
+  subgenre: Town Life
+  category_slugs:
+    - roleplay
+    - social-and-hangout
+    - casual
+  gameplay_mechanics:
+    - Spawn and customize houses and vehicles
+    - Equip roleplay props, tools, and outfits
+    - Open town map with interactive locations
+  how_to_play:
+    - Join a server and choose a spot to place a house or spawn a vehicle.
+    - Open the avatar and prop menus to set your look and role.
+    - Move around town locations or invite other players into your space.
+  rules_and_conditions:
+    - Follow Roblox Community Standards and server expectations.
+    - House permissions control who can enter or interact with your property.
+  difficulty: Very Easy
+  recommended_player_type:
+    - Beginner
+    - Casual
+  multiplayer_mode: Multiplayer
+  players_supported: Not Verified
+  requirements:
+    - Free Roblox account and standard device connection.
+  progression_system: Open sandbox roleplay without strict level gates or stat grinding.
+  main_features:
+    - Variety of houses, vehicles, and town landmarks
+    - Fast switching between roles, props, and outfits
+  beginner_tips:
+    - Start in a quieter neighborhood lot if you want to set up your house first.
+    - Adjust house access settings if you prefer private roleplay.
+  advantages:
+    - Easy to jump into with no tutorial barrier
+    - Flexible for creative storytelling and hangouts
+  disadvantages:
+    - Limited structured objectives for goal-driven players
+    - Public servers can feel chaotic or crowded
+  roblox_url: https://www.roblox.com/
+  featured: true
+  recently_added: true
+  popularity_rank: 1
+
+- slug: blox-fruits
+  title: Blox Fruits
+  short_description: Sea-faring action RPG focused on combat styles, island exploration, and boss fights.
+  purpose: Deliver progression-driven action RPG combat across islands, quests, and boss encounters.
+  objectives:
+    - Complete island quests to earn currency and levels.
+    - Unlock and upgrade weapons, fighting styles, and abilities.
+    - Defeat bosses and travel to higher-level seas.
+  genre: RPG
+  subgenre: Action Adventure
+  category_slugs:
+    - rpg
+    - adventure
+    - anime
+    - fighting
+  gameplay_mechanics:
+    - Quest-based leveling and stat allocation
+    - Melee, sword, and special ability combos
+    - Boat travel and boss respawns across seas
+  how_to_play:
+    - Accept a quest from an NPC on your starting island.
+    - Defeat target enemies to finish the quest and collect rewards.
+    - Spend points on your preferred stats and unlock stronger gear as you level.
+  rules_and_conditions:
+    - Higher-level areas and bosses require sufficient stats or gear to survive.
+    - PvP interactions depend on mode or toggle state where applicable.
+  difficulty: Moderate
+  recommended_player_type:
+    - Casual
+    - Experienced
+  multiplayer_mode: Multiplayer
+  players_supported: Not Verified
+  requirements:
+    - Free Roblox account; higher-tier islands require progression.
+  progression_system: Leveling, stat points, mastery tiers, currency, and multi-sea advancement.
+  main_features:
+    - Multi-sea progression with distinct islands and bosses
+    - Mix-and-match combat styles, swords, and special powers
+  beginner_tips:
+    - Focus stat points early rather than spreading them thin across every category.
+    - Use quests steadily to keep pace with enemy levels.
+  advantages:
+    - Deep long-term progression and build variety
+    - Large world to explore with friends
+  disadvantages:
+    - Repetitive grinding between major milestones
+    - Newer players can get overwhelmed by mechanics and trading terms
+  roblox_url: https://www.roblox.com/
+  featured: true
+  recently_added: true
+  popularity_rank: 2
+
+- slug: doors
+  title: DOORS
+  short_description: Room-by-room horror exploration where observation, hiding, and timing keep you alive.
+  purpose: Challenge players to advance through a hotel of procedurally ordered rooms while surviving entities.
+  objectives:
+    - Progress through numbered rooms toward the exit.
+    - Spot entity cues early and hide or react in time.
+    - Manage limited resources like light sources and healing items.
+  genre: Horror
+  subgenre: Survival Stealth
+  category_slugs:
+    - horror
+    - survival
+    - mystery
+  gameplay_mechanics:
+    - Sequential room clearing and key or puzzle checks
+    - Audio and visual warning cues for threats
+    - Hiding spots and flashlight/item management
+  how_to_play:
+    - Open the door ahead and search drawers or rooms for keys and items.
+    - Listen and watch closely for warnings when entering new rooms.
+    - Duck into a wardrobe or bed when a threat approaches, then continue carefully.
+  rules_and_conditions:
+    - Staying inside a hiding spot too long or missing cues can end your run.
+    - Progress resets on defeat unless using revives where available.
+  difficulty: Hard
+  recommended_player_type:
+    - Casual
+    - Competitive
+    - Experienced
+  multiplayer_mode: Single-player and Multiplayer
+  players_supported: Not Verified
+  requirements:
+    - Headphones or clear audio helps detect entity cues.
+  progression_system: Room-by-room run progression, item unlocks, and badge milestones.
+  main_features:
+    - Distinct entity behaviors tied to sound and sight cues
+    - Tense pacing across rooms and chase sequences
+  beginner_tips:
+    - Turn up game audio (at a comfortable volume) to catch sound cues early.
+    - Don't rush blindly into dark rooms before checking for hazards.
+  advantages:
+    - Clear room-by-room structure that builds suspense fast
+    - Playable solo or in small groups
+  disadvantages:
+    - Jumpscares and high tension may not suit all players
+    - Tougher later rooms punish mistakes quickly
+  roblox_url: https://www.roblox.com/
+  featured: true
+  recently_added: false
+  popularity_rank: 3
